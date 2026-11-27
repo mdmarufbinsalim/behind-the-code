@@ -44,7 +44,7 @@ export const resume = {
     { kind: "github", label: "mdmarufbinsalim", href: "https://github.com/mdmarufbinsalim" },
   ] satisfies ResumeLink[],
   summary:
-    "Software engineer who designs and ships systems where correctness matters - multi-tenant SaaS backends, domain-specific editors and the APIs behind them - owning delivery from architecture decisions through production rollout.",
+    "I am a software engineer with a strong focus on system architecture, backend engineering, and building scalable software products. I have experience designing multi-tenant SaaS platforms, architecting complex APIs, optimising data-intensive applications, and building domain-specific solutions. Beyond implementation, I take ownership of technical decisions, system reliability, and delivery, working across the stack to turn complex requirements into maintainable, production-ready systems.",
   skills: [
     { group: "Backend", items: ["NestJS", "Node.js", "Express", "Go", "REST API design", "WebSockets"] },
     { group: "Frontend", items: ["React", "Next.js", "Vue", "Nuxt.js", "TypeScript", "Redux Toolkit"] },
@@ -59,9 +59,9 @@ export const resume = {
       start: "May 2025",
       end: "Present",
       bullets: [
-        "Led a team of six across API, web and mobile in Agile cycles - sprint planning, code review, release - building a 31-module NestJS API of 204 endpoints behind one generated OpenAPI contract, with an in-app currency on an append-only ledger whose escrowed bids settle under row-level locking rather than double-spending a balance.",
+        "Led the engineering delivery of a cross-platform product spanning backend, web, and mobile. Owned backend architecture and technical direction, established API standards, and guided implementation through code reviews and iterative releases. Designed transactional financial workflows with ledger-based accounting and concurrency controls to ensure consistency and prevent double-spending.",
         "Architected a multi-tenant SaaS backend in NestJS with tenant isolation enforced at the framework level, alongside a modular, maintainable structure for an enterprise-grade product.",
-        "Built a custom Slate-based text editor for clinicians on a Node.js and NoSQL backend, cutting per-keystroke re-renders across documents of 2,000+ custom elements to the single element that changed.",
+        "Designed and developed a custom Slate.js-based rich text editor for clinical workflows, implementing domain-specific components and optimising its rendering architecture to minimise unnecessary re-renders and maintain responsive editing performance in large, complex documents.",
       ],
     },
     {
@@ -73,7 +73,7 @@ export const resume = {
       bullets: [
         "Architected backend services in NestJS and PostgreSQL - scalable APIs, background jobs and automation workflows.",
         "Built internal tools in React and NestJS with role-based access and real-time data handling.",
-        "Designed database schemas and optimised queries across trading and operational systems, improving performance and protecting data integrity.",
+        // "Designed database schemas and optimised queries across trading and operational systems, improving performance and protecting data integrity.",
       ],
     },
     {
@@ -96,7 +96,7 @@ export const resume = {
       end: "November 2023",
       bullets: [
         "Delivered custom software and technical consulting for clients and enterprises using Next.js, Vue.js and modern JavaScript frameworks.",
-        "Translated client requirements into scoped, delivered applications, from first conversation to handover.",
+        // "Translated client requirements into scoped, delivered applications, from first conversation to handover.",
       ],
     },
   ] satisfies ResumeJob[],
