@@ -130,6 +130,30 @@ export function TemplateK7qx() {
           </div>
         ))}
       </section>
+
+      <section>
+        <h2>Achievements</h2>
+        {resume.achievements.map((achievement) => (
+          <div key={achievement.title} className="k7qx-project">
+            <h3>
+              <span className="resume-bullet-mark">{"\u2022 "}</span>
+              {achievement.title}
+              <span className="k7qx-project-role"> | {achievement.context}</span>
+            </h3>
+            <div>
+              <p>
+                <em>{achievement.description}</em>
+              </p>
+              <ul className="k7qx-highlights">
+                {achievement.highlights.map((highlight) => (
+                  <Bullet key={highlight} bullet={highlight} />
+                ))}
+              </ul>
+              <Tools items={achievement.tools} />
+            </div>
+          </div>
+        ))}
+      </section>
     </article>
   );
 }
