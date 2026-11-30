@@ -41,7 +41,7 @@ The resume lives at `/resume`, rendered from `content/resume.ts`. The
 downloadable PDF is printed from that same page, so the two can't drift:
 
 ```bash
-pnpm resume:pdf     # regenerates public/md-maruf-bin-salim-bhuiyan-resume.pdf
+pnpm resume:pdf     # regenerates public/Md-Maruf-Bin-Salim-Bhuiyan-Resume.pdf
 ```
 
 Run it after editing the content, the page's markup, or the print styles in

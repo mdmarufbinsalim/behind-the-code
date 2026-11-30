@@ -21,7 +21,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const URL_UNDER_TEST = process.env.RESUME_URL ?? "http://localhost:3000/resume";
-const OUT = process.env.RESUME_OUT ?? "public/md-maruf-bin-salim-bhuiyan-resume.pdf";
+const OUT = process.env.RESUME_OUT ?? "public/Md-Maruf-Bin-Salim-Bhuiyan-Resume.pdf";
 const CHROME =
   process.env.CHROME_PATH ?? "google-chrome-stable";
 const DEBUG_PORT = Number(process.env.CHROME_DEBUG_PORT ?? 9333);

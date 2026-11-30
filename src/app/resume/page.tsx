@@ -10,7 +10,7 @@ export const metadata = {
     "Software engineer in Dhaka - multi-tenant SaaS backends, domain-specific editors, and the APIs behind them.",
 };
 
-const PDF = "/md-maruf-bin-salim-bhuiyan-resume";
+const PDF = "/Md-Maruf-Bin-Salim-Bhuiyan-Resume";
 
 /**
  * The same markup is what gets printed to the downloadable PDF, so the two can't
