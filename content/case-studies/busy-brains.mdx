@@ -1,29 +1,298 @@
 ---
-title: "Busy Brains - an interactive program for busy kids"
+title: "Busy Brains - a six-week program that kids actually finish"
 slug: busy-brains
 role: "Full Stack Developer"
-stack: ["Next.js", "NestJS", "PostgreSQL", "TypeORM"]
+stack: ["Next.js", "NestJS", "PostgreSQL", "TypeORM", "Redux Toolkit", "Clerk", "Stripe", "AWS S3"]
 organization: "Mediusware Ltd"
 year: "2026"
 order: 4
 cover: "/busy-brains/landing.png"
-coverAlt: "Busy Brains' landing page: Your child isn't difficult. They just haven't had the tools yet."
-summary: "An interactive online program that helps kids, especially those with ADHD, understand how their brain, body and emotions work together."
+coverAlt: "Busy Brains' landing page: Your child isn't difficult. They just haven't learned the tools yet."
+summary: "An online program that teaches kids, especially those with ADHD, how their brain, body and emotions work together - six modules of games, videos and activities, unlocked week by week, with progress that has to survive a child closing the tab halfway through."
 ---
 
-<Figure
-  src="/busy-brains/landing.png"
-  alt="Busy Brains' landing page"
-  width={1892}
-  height={902}
-  caption="The public landing page at busy-brains.com.au."
+<Video
+  src="/busy-brains/busy-brains-demo.mp4"
+  poster="/busy-brains/busy-brains-demo-poster.jpg"
+  caption="A child's profile, the buddy builder, a mission and its game, the emotions map, movement videos, and the shelf of resources the parent gets."
 />
 
-Busy Brains is an interactive online program for kids, especially those with
-ADHD. Created by a paediatric occupational therapist, it teaches children aged
-6-12 and their families how brain, body and emotions work together, through
-games, videos and practical strategies.
+<Facts>
+  <Fact label="Problem">A therapy-informed program only works if a child gets to the end of it. It has to feel like play to the child, make sense to the parent paying for it, remember exactly where everyone got to, and release each week's module at the right time under more than one way of paying.</Fact>
+  <Fact label="What was built">A Next.js app with six modules of interactive screens and embedded games, and a NestJS API over PostgreSQL that handles families and child profiles, progress, module unlocking, payments and printable reports.</Fact>
+  <Fact label="Where it is" value="Live at busy-brains.com.au, sold as a six-week journey for one child or a family." />
+  <Fact label="My role" value="Full stack, end to end: the Next.js frontend, the NestJS API, and PostgreSQL with TypeORM." />
+  <Fact label="Timeline" value="2026." />
+</Facts>
 
-Visit it at <a href="https://busy-brains.com.au/" target="_blank" rel="noopener noreferrer">busy-brains.com.au</a>.
+<p className="-mt-4 mb-10 text-sm text-neutral-500 dark:text-neutral-400">Engaged via Mediusware Ltd. Live at <a href="https://busy-brains.com.au" target="_blank" rel="noopener noreferrer">busy-brains.com.au</a>.</p>
 
-A fuller write-up is on the way.
+<Expandable title="The problem" label="the constraints">
+
+Busy Brains was created by a paediatric occupational therapist for children
+aged 6 to 12. It teaches them what their brain is doing when they feel
+scared, fidgety or overwhelmed, and gives them something to do about it.
+The material is serious. The audience is nine years old.
+
+That gap shapes the whole product. A worksheet would carry the same content
+and nobody would finish it. So every idea arrives as something to do: dress a
+character, dodge a distraction in a platform game, tap a part of a brain,
+copy a movement from a video.
+
+<Figure
+  src="/busy-brains/mission.png"
+  alt="Buddy's Brain Adventure Game: a getting-ready-for-school scene with the mission to collect apples and avoid screens"
+  width="1888"
+  height="895"
+  caption="A focus lesson, framed as getting to school on time."
+/>
+
+<ExpandableDetail>
+
+The constraints that shaped everything after this:
+
+- **Two users, one account.** The parent signs up, pays and reads the guides.
+  The child plays. A family can have more than one child, and each child's
+  progress is their own.
+- **Children stop mid-activity.** A closed laptop at dinner time cannot cost
+  a child the lesson they were halfway through.
+- **Pacing is part of the therapy.** Modules open week by week, and in order.
+  Rushing all six in an evening is not the product.
+- **Money changes what's open.** A one-off purchase and a weekly
+  subscription are both ways to buy the same six weeks, and they unlock
+  content on different rules.
+- **Games are heavy.** The larger ones can take around 25 seconds to load on
+  a fast connection, and a child reads a blank box as broken.
+
+</ExpandableDetail>
+
+</Expandable>
+
+<Expandable title="The approach" label="the decisions underneath">
+
+The program is modelled as a strict hierarchy - **module, quest, screen** -
+and that one shape drives progress, unlocking and reporting. There are six
+modules, 33 quests and 63 screens. The frontend renders a screen; the API
+decides what counts as finished.
+
+<Illustration
+  src="/busy-brains/progress.png"
+  alt="A hand ticks one card, ticked cards slot together in a tray, and full trays are packed into a backpack with a flag"
+  width="1888"
+  height="833"
+  caption="Finished screens make a quest, finished quests make a module."
+/>
+
+<ExpandableDetail>
+
+The decisions worth explaining:
+
+- **The client reports a screen, never a module.** The app only ever says
+  "this screen is done". Whether that completes a quest, and whether that
+  completes a module, is worked out on the server. There is no request that
+  says "I finished module four".
+- **Screen state is a JSON column, not a table per activity.** A buddy's
+  outfit, a quiz answer and a chosen toolkit item have nothing in common
+  except where they happened. Each screen row carries its own `jsonb`, so a
+  new kind of activity doesn't need a migration.
+- **Unlocking is computed, not stored.** Whether a module is open follows
+  from what was paid and what was finished. Nothing has to run at midnight to
+  flip a flag, and nothing can drift out of step with the facts it came from.
+- **Identity and payments are bought in.** Sign-in is Clerk, billing is
+  Stripe. The database keeps what the product needs to know about both, kept
+  current by signed webhooks.
+
+</ExpandableDetail>
+
+</Expandable>
+
+<Expandable title="What I built" label="how it works">
+
+Five parts carry the product: progress that can't be half-saved, a weekly
+unlock that respects how someone paid, games that live outside the app, a
+buddy that follows the child around, and the grown-up side - billing,
+reports and resources.
+
+<Figure
+  src="/busy-brains/child-profile.png"
+  alt="A child's profile showing their Busy Brain type, 6 of 6 modules, 33 of 33 lessons and three milestones"
+  width="1888"
+  height="895"
+  caption="The child's own view of how far they've come."
+/>
+
+<ExpandableDetail>
+
+### Progress: one transaction from screen to module
+
+Saving a screen does more than save a screen. Inside a single database
+transaction the API checks that the child belongs to the signed-in parent,
+that the module, quest and screen exist, and that the step before this one is
+complete. It then writes the screen and re-checks the two levels above it.
+
+If anything fails, all of it rolls back, so there is no state where a quest
+is complete but the screen that completed it was never written.
+
+The quest and module checks run again on every save, not only on the save
+that first crossed the line. Course content changes: if a quest is later
+shortened, a child's next save notices and marks it complete rather than
+leaving them stuck one screen short of something that no longer exists.
+Uniqueness constraints at each level mean a double-tap updates a row instead
+of creating a second one.
+
+<Figure
+  src="/busy-brains/emotions.png"
+  alt="Let's Talk Emotions: a brain surrounded by emotion labels, with Embarrassed open and its narration playing"
+  width="1888"
+  height="895"
+  caption="Each feeling opens with what it feels like in the body, read aloud."
+/>
+
+### Unlocking: two ways to pay, two different clocks
+
+A module is open when it has been **released** and the one before it has been
+**finished**. Release depends on how the family paid:
+
+- **One-off purchase:** a calendar schedule. Module one opens at once, and
+  each of the others a week after the one before, counted from the purchase.
+- **Weekly subscription:** a payment count. Module four opens when the fourth
+  weekly charge has actually succeeded, not merely when three weeks have
+  passed. A failed card pauses new content without taking away what was
+  already paid for.
+
+Paying off the remaining weeks early sets the count to six, so everything
+opens through the same rule rather than through a special case.
+
+<Illustration
+  src="/busy-brains/unlock.png"
+  alt="A calendar and a stack of ticked coins both point at a row of six doors, three open and three locked"
+  width="1897"
+  height="829"
+  caption="A calendar or a count of payments - either one opens the same doors."
+/>
+
+### Weekly billing: six charges, then stop
+
+Stripe subscriptions renew until someone ends them; there is no "charge six
+times" setting. So the API counts successful invoices, records each one
+against its cycle number, and cancels the subscription after the sixth.
+
+Webhooks get retried, so every invoice is recorded by its Stripe ID and a
+repeat delivery changes nothing. Both Stripe and Clerk events are
+signature-checked before they are believed. Around that core sit the cases
+real families hit: updating a card, retrying a failed payment, upgrading
+from one child to a family, and paying off the rest in one go.
+
+### Games: in a frame, with a handshake
+
+The games are self-contained builds served from the asset server and
+embedded in an iframe, so a heavy game never weighs down the app's own
+bundle. The cost is that the app can't see inside the frame.
+
+The two talk through one message. The game posts "ready" when it has
+loaded, the app accepts it only from the game's own origin, and a friendly
+"Getting ready..." cover stays up until then. If the message never arrives,
+the cover lifts anyway after a generous timeout, because a stuck loading
+screen is worse than a slow game.
+
+<Figure
+  src="/busy-brains/game.png"
+  alt="A platform game in which Buddy walks through a desert landscape collecting apples, with arrow and space controls"
+  width="1888"
+  height="895"
+  caption="Focus practice: collect the apples, ignore the screens."
+/>
+
+<Illustration
+  src="/busy-brains/handshake.png"
+  alt="A game with a brain character and apples behind a raised curtain in a window, sending out a paper plane marked with a tick"
+  width="1891"
+  height="831"
+  caption="The game says it is ready, and only then does the cover lift."
+/>
+
+### Buddy: a character the child builds
+
+Early on, a child dresses their own Buddy - hair, hats, glasses, shoes,
+outfits, a toolkit item and a sidekick - or picks a ready-made one. The
+choice is saved with the child's progress, and that same character then
+turns up across the program.
+
+<Figure
+  src="/busy-brains/buddy-builder.png"
+  alt="The buddy builder: a cartoon brain character in a crown and sneakers with a rabbit sidekick, beside category and item pickers"
+  width="1888"
+  height="895"
+  caption="Make Your Own Buddy - the first thing in the program that is entirely the child's."
+/>
+
+### Movement, narration and sound
+
+Sensory lessons ask a child to get up and move, with short videos to copy.
+Narration lets a younger reader listen instead of struggling through text,
+and small sounds and celebrations mark progress.
+
+<Figure
+  src="/busy-brains/sensory.png"
+  alt="Meet Your Dizzy: a lesson on the vestibular system with two movement videos"
+  width="1888"
+  height="895"
+  caption="A lesson about balance is better stood up."
+/>
+
+### The parent side
+
+Parents get their own dashboard: each child's progress, the subscription and
+payment history, account settings, and a library of guides to print or save.
+Finishing produces documents worth keeping - a personalised toolkit report
+and a certificate, rendered from HTML to PDF on the server. Email sequences
+and one-time codes for destructive actions, such as deleting an account or a
+child's profile, go through Kit.
+
+<Figure
+  src="/busy-brains/parent-resources.png"
+  alt="Parent Resources: a list of downloadable guides for each module, with the account details blurred"
+  width="1888"
+  height="895"
+  caption="What the grown-up reads while the child plays."
+/>
+
+</ExpandableDetail>
+
+</Expandable>
+
+<Expandable title="The outcome" label="what I'd do differently">
+
+Busy Brains is live. A parent can buy it, set up a profile for each child,
+and each child works through six weeks at their own pace, building a buddy
+and a toolkit of strategies on the way. The parent can follow along and walk
+away with a report.
+
+<ExpandableDetail>
+
+### What I actually did here
+
+I worked across the whole product: the Next.js screens a child touches, the
+NestJS API behind them, and the PostgreSQL data model through TypeORM that
+keeps a family's progress and payments straight.
+
+### What I'd do differently
+
+I'd keep **one description of the course**. The list of modules, quests and
+screens lives in both the frontend and the API, and two copies of the same
+truth have to be changed together. Publishing it from one place would remove
+that chore.
+
+I'd put **a weight budget on the games** from the first one. A good loading
+screen makes a long wait bearable; a smaller download makes it unnecessary.
+
+### What I took from it
+
+Building for children moves the hard part. The interesting work was rarely a
+clever algorithm. It was making sure that nothing a child did could be lost,
+that a wait never looked like a failure, and that the rules about what is
+open stayed fair to the family that paid for it.
+
+</ExpandableDetail>
+
+</Expandable>
