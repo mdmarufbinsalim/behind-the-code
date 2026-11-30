@@ -74,11 +74,11 @@ const achievements = [
     title: "Champion, Most Innovative Idea - Innovation Challenge Season 14",
     context: "NSU capstone, team project",
     description:
-      "An automated waste detection and segregation system that combines computer vision with embedded hardware to sort trash automatically.",
+      "We built an automated waste detection and segregation system that combines computer vision with embedded hardware to sort trash automatically.",
     highlights: [
-      "Captured images of discarded items with an ESP32 camera and sent them to a dedicated AI server.",
-      "Served a fine-tuned detection model through a Python FastAPI service to classify each item by material.",
-      "Drove servo motors from the result to route glass, plastic, paper and other waste into separate bins.",
+      "An ESP32 camera captures each item and sends it to our AI server, where a fine-tuned model served through Python FastAPI classifies it by material.",
+      "Servo motors then route glass, plastic, paper and other waste into separate bins.",
+      "It won Champion in the Most Innovative Idea category at Innovation Challenge Season 14.",
     ],
     tools: ["Python", "FastAPI", "ESP32 camera", "Servo motors"],
   },
