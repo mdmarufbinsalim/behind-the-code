@@ -72,13 +72,13 @@ const projects: ResumeProject[] = [
 const achievements = [
   {
     title: "Champion, Most Innovative Idea - Innovation Challenge Season 14",
-    context: "NSU capstone, team project",
+    context: "Team project",
     description:
       "We built an automated waste detection and segregation system that combines computer vision with embedded hardware to sort trash automatically.",
     highlights: [
       "An ESP32 camera captures each item and sends it to our AI server, where a fine-tuned model served through Python FastAPI classifies it by material.",
       "Servo motors then route glass, plastic, paper and other waste into separate bins.",
-      "It won Champion in the Most Innovative Idea category at Innovation Challenge Season 14.",
+      "It won Champion in the Most Innovative Idea category at Innovation Challenge Season 14 as our capstone project at North South University.",
     ],
     tools: ["Python", "FastAPI", "ESP32 camera", "Servo motors"],
   },
