@@ -132,18 +132,28 @@ export default function ResumePage() {
                   </div>
                   <p className="resume-meta">{job.location}</p>
                   <ul className="resume-bullets">
-                    {job.bullets.map((bullet) => (
-                      <li key={bullet}>
-                        {/* A literal character rather than list-style: disc - a CSS
-                            marker doesn't reliably survive into a PDF's text layer,
-                            so some extractors read a bulleted list as an unmarked
-                            paragraph. This one always comes through, and it's left
-                            in the accessibility tree rather than aria-hidden so a
-                            tag-tree-based extractor sees it too. */}
-                        {"\u2022 "}
-                        {bullet}
-                      </li>
-                    ))}
+                    {job.bullets.map((bullet) => {
+                      const { text, project } =
+                        typeof bullet === "string" ? { text: bullet, project: undefined } : bullet;
+                      return (
+                        <li key={text}>
+                          {/* A literal character rather than list-style: disc - a CSS
+                              marker doesn't reliably survive into a PDF's text layer,
+                              so some extractors read a bulleted list as an unmarked
+                              paragraph. This one always comes through, and it's left
+                              in the accessibility tree rather than aria-hidden so a
+                              tag-tree-based extractor sees it too. */}
+                          {"\u2022 "}
+                          {project && (
+                            <>
+                              <strong>{project.name}</strong> (
+                              <a href={`https://${project.domain}`}>{project.domain}</a>):{" "}
+                            </>
+                          )}
+                          {text}
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               ))}
@@ -164,6 +174,7 @@ export default function ResumePage() {
               ))}
             </section>
 
+            {/* References are hidden for now; restore this with the data in content/resume.ts.
             <section>
               <h2>References</h2>
               <ul className="resume-skills">
@@ -175,6 +186,7 @@ export default function ResumePage() {
                 ))}
               </ul>
             </section>
+            */}
           </article>
         </div>
       </main>

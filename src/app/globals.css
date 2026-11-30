@@ -287,7 +287,8 @@ body {
 
 .resume a {
   color: #000;
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .resume-head {
