@@ -143,7 +143,7 @@ export default function ResumePage() {
                               paragraph. This one always comes through, and it's left
                               in the accessibility tree rather than aria-hidden so a
                               tag-tree-based extractor sees it too. */}
-                          {"\u2022 "}
+                          <span className="resume-bullet-mark">{"\u2022 "}</span>
                           {project && (
                             <>
                               <strong>{project.name}</strong> (

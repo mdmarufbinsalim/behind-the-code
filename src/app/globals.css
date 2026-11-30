@@ -394,6 +394,16 @@ body {
 .resume-bullets li {
   padding-left: 14px;
   text-indent: -14px;
+  /* avoids a single word stranded on a bullet's last line */
+  text-wrap: pretty;
+}
+
+/* The mark fills the hanging indent exactly, so the first line of text starts
+   where the wrapped lines do. */
+.resume-bullet-mark {
+  display: inline-block;
+  width: 14px;
+  text-indent: 0;
 }
 
 .resume-skills {
@@ -426,7 +436,7 @@ body {
      second page holding three lines reads as a document that overran. */
   .resume {
     font-size: 9.4pt;
-    line-height: 1.32;
+    line-height: 1.28;
   }
 
   .resume h1 {
@@ -434,15 +444,15 @@ body {
   }
 
   .resume section {
-    margin-top: 13px;
+    margin-top: 9px;
   }
 
   .resume-entry {
-    margin-bottom: 8px;
+    margin-bottom: 6px;
   }
 
   .resume h2 {
-    margin-bottom: 9px;
+    margin-bottom: 6px;
   }
 
   .resume-head {
@@ -460,6 +470,6 @@ body {
   }
 
   .resume li {
-    margin-bottom: 1px;
+    margin-bottom: 2px;
   }
 }

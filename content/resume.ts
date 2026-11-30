@@ -79,6 +79,10 @@ export const resume = {
           project: { name: "Clerkal", domain: "clerkal.com" },
           text: "Designed and developed a custom Slate.js-based rich text editor for clinical workflows, implementing domain-specific components and optimising its rendering architecture to minimise unnecessary re-renders and maintain responsive editing performance in large, complex documents.",
         },
+        {
+          project: { name: "Busy Brains", domain: "busy-brains.com.au" },
+          text: "Worked on an interactive online learning platform for kids, especially those with ADHD.",
+        },
       ],
     },
     {
