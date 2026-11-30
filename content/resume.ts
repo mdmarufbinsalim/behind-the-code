@@ -1,3 +1,22 @@
+import type { ResumeTemplate } from "@/components/resume/templates";
+
+/**
+ * The default layout, shown at /resume; any other is at /resume?template=CODE.
+ * The codes are listed in src/components/resume/templates.ts. After changing
+ * this, run `pnpm resume:pdf`.
+ */
+export const resumeTemplate: ResumeTemplate = "k7qx";
+
+export type ResumeProject = {
+  name: string;
+  tagline: string;
+  href: string;
+  role?: string;
+  description: string;
+  highlights?: string[];
+  tools?: string[];
+};
+
 export type ResumeBullet =
   | string
   | {
@@ -13,6 +32,8 @@ export type ResumeJob = {
   start: string;
   end: string;
   bullets: ResumeBullet[];
+  /** Shown under the job by templates that list tools. */
+  tools?: string[];
 };
 
 export type ResumeSchool = {
@@ -36,9 +57,12 @@ export type ResumeReference = {
   email: string;
 };
 
+/** Shared by every template; one that words things differently overrides it in its own file. */
 export const resume = {
   name: "Md. Maruf Bin Salim Bhuiyan",
   headline: "Software Engineer",
+  /** A path under public/, e.g. "/resume-photo.jpg". Only the k7qx template shows it. */
+  photo: undefined as string | undefined,
   location: "Dhaka, Bangladesh",
   phone: "+880 1726 442155",
   email: "mdmarufbinsalim@gmail.com",
@@ -53,6 +77,11 @@ export const resume = {
   ] satisfies ResumeLink[],
   summary:
     "I am a full-stack software engineer with a backend focus, building production systems in NestJS, Node.js, PostgreSQL and Go, with React and Next.js on the front end. I have architected multi-tenant SaaS platforms, designed complex APIs and transactional financial workflows, and optimised data-intensive applications. I take ownership of technical decisions, system reliability and delivery, turning complex requirements into maintainable, production-ready systems from database to interface.",
+  keywords: [
+    "Full Stack", "Backend", "NestJS", "Node.js", "Go", "PostgreSQL", "REST APIs", "Multi-tenancy",
+    "SaaS", "System Architecture", "React", "Next.js", "TypeScript", "Redis", "Docker", "AWS",
+    "CI/CD", "Technical Leadership", "Agile",
+  ],
   skills: [
     { group: "Backend", items: ["NestJS", "Node.js", "Express", "Go", "REST API design", "WebSockets"] },
     { group: "Frontend", items: ["React", "Next.js", "Vue", "Nuxt.js", "TypeScript", "Redux Toolkit"] },
@@ -66,6 +95,7 @@ export const resume = {
       location: "Dhaka, Bangladesh",
       start: "May 2025",
       end: "Present",
+      tools: ["NestJS", "Go", "PostgreSQL", "TypeORM", "Redis / BullMQ", "Kafka", "React", "Next.js", "Slate.js", "Redux Toolkit", "MongoDB", "AWS"],
       bullets: [
         {
           project: { name: "Qabiile", domain: "qabiile.com" },
@@ -81,7 +111,7 @@ export const resume = {
         },
         {
           project: { name: "Busy Brains", domain: "busy-brains.com.au" },
-          text: "Worked on an interactive online learning platform for kids, especially those with ADHD.",
+          text: "Worked full stack, end to end, on an interactive online learning platform for kids, especially those with ADHD, with a Next.js frontend, a NestJS backend and PostgreSQL with TypeORM.",
         },
       ],
     },
@@ -91,6 +121,7 @@ export const resume = {
       location: "Czech Republic (remote)",
       start: "November 2023",
       end: "December 2024",
+      tools: ["NestJS", "PostgreSQL", "React"],
       bullets: [
         "Architected backend services in NestJS and PostgreSQL - scalable APIs, background jobs and automation workflows.",
         "Built internal tools in React and NestJS with role-based access and real-time data handling.",
@@ -103,6 +134,7 @@ export const resume = {
       location: "Slovakia (remote)",
       start: "April 2022",
       end: "August 2023",
+      tools: ["Node.js", "WeWeb", "PostgreSQL", "NoSQL"],
       bullets: [
         "Architected Node.js backend systems integrated with WeWeb - scalable APIs, authentication flows and business logic for low-code and fully custom platforms.",
         "Built web scraping and automation tools for structured data extraction, feeding PostgreSQL and NoSQL systems.",
@@ -115,6 +147,7 @@ export const resume = {
       location: "Remote",
       start: "January 2022",
       end: "November 2023",
+      tools: ["Next.js", "Vue.js", "Node.js", "NestJS", "Python"],
       bullets: [
         "Delivered custom software and technical consulting for clients and enterprises using Next.js, Vue.js and modern JavaScript frameworks.",
         "Built backend systems in Node.js, NestJS and Python, with REST APIs and automation workflows over SQL and NoSQL databases.",

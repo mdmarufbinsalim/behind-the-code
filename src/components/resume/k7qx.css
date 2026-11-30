@@ -1,0 +1,198 @@
+/* The "k7qx" resume template. A CV is a white page, so colours are fixed. The
+   same sizes serve screen and print. */
+.k7qx {
+  background: #fff;
+  color: #000;
+  border: 1px solid #e5e5e5;
+  padding: 12mm 14mm;
+  font-size: 9.1pt;
+  line-height: 1.36;
+}
+
+.k7qx a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.k7qx-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.k7qx h1 {
+  font-size: 25pt;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.k7qx-headline {
+  font-size: 17pt;
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+
+.k7qx-contact {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 14px;
+}
+
+.k7qx-contact span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.k7qx-photo {
+  width: 36mm;
+  height: 36mm;
+  border: 1px solid #000;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.k7qx section {
+  border-top: 1px solid #000;
+  margin-top: 13px;
+  padding-top: 11px;
+}
+
+.k7qx h2 {
+  font-size: 11pt;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  break-after: avoid;
+}
+
+.k7qx-summary {
+  font-style: italic;
+  line-height: 1.5;
+  text-align: justify;
+}
+
+.k7qx-summary + .k7qx-summary {
+  margin-top: 10px;
+}
+
+.k7qx-education {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  row-gap: 10px;
+  font-size: 8.4pt;
+}
+
+/* A lone school shouldn't stretch across the page. */
+.k7qx-education > div:only-child {
+  max-width: 100mm;
+}
+
+.k7qx-education > div + div {
+  border-left: 1px solid #000;
+  margin-left: 14px;
+  padding-left: 14px;
+}
+
+.k7qx-school {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 700;
+  font-style: italic;
+  margin-bottom: 4px;
+}
+
+.k7qx-job {
+  break-inside: avoid;
+}
+
+.k7qx-job + .k7qx-job {
+  margin-top: 12px;
+}
+
+.k7qx-job-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 10pt;
+  font-weight: 700;
+  font-style: italic;
+}
+
+.k7qx-job-head span {
+  white-space: nowrap;
+}
+
+.k7qx-role {
+  font-size: 9pt;
+  margin-bottom: 7px;
+}
+
+.k7qx-bullets li {
+  padding-left: 28px;
+  text-indent: -14px;
+  text-wrap: pretty;
+}
+
+.k7qx-tools {
+  margin-top: 6px;
+}
+
+.k7qx-skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  align-content: start;
+  gap: 4px 24px;
+  break-inside: avoid;
+}
+
+.k7qx-project {
+  break-inside: avoid;
+}
+
+.k7qx-project-role {
+  font-weight: 400;
+  font-style: italic;
+}
+
+.k7qx-project + .k7qx-project {
+  margin-top: 7px;
+}
+
+.k7qx-project h3 {
+  font-weight: 700;
+  padding-left: 14px;
+}
+
+.k7qx-project > div {
+  padding-left: 28px;
+  margin-top: 2px;
+}
+
+.k7qx-highlights li {
+  padding-left: 14px;
+  text-indent: -14px;
+  text-wrap: pretty;
+}
+
+.k7qx-project .k7qx-tools {
+  margin-top: 4px;
+}
+
+/* slimmer top and bottom margins than the site-wide @page, for this layout only */
+@page k7qx {
+  size: A4;
+  margin: 9mm 12mm;
+}
+
+@media print {
+  .k7qx {
+    page: k7qx;
+    border: 0;
+    padding: 0 5mm;
+  }
+}

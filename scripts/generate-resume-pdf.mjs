@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
- * Regenerates public/md-maruf-bin-salim-bhuiyan-resume.pdf from the /resume
- * route, so the PDF and the page can't drift apart. Run it after editing
+ * Regenerates the resume PDFs in public/ from the /resume route (one for the
+ * default template, one per other template), so PDFs and page can't drift
+ * apart. Run it after editing
  * content/resume.ts or the resume's markup or print styles:
  *
  *   pnpm resume:pdf
@@ -111,24 +112,42 @@ try {
     deviceScaleFactor: 1,
     mobile: false,
   });
-  await cdp.send("Page.navigate", { url: URL_UNDER_TEST });
-  await sleep(4000);
-  // Anything still mid-fade would print invisible.
-  await cdp.send("Runtime.evaluate", {
-    expression:
-      "document.querySelectorAll('*').forEach(el => { if (getComputedStyle(el).opacity === '0') el.style.opacity = '1' })",
-  });
-  await sleep(400);
+  const evaluate = async (expression) =>
+    (await cdp.send("Runtime.evaluate", { expression, returnByValue: true })).result.value;
 
-  const { data } = await cdp.send("Page.printToPDF", {
-    printBackground: false,
-    // honours @page in globals.css: A4, with the resume's own margins
-    preferCSSPageSize: true,
-    displayHeaderFooter: false,
-  });
-  await writeFile(OUT, Buffer.from(data, "base64"));
+  async function print(url, out) {
+    await cdp.send("Page.navigate", { url });
+    await sleep(4000);
+    // Anything still mid-fade would print invisible.
+    await evaluate(
+      "document.querySelectorAll('*').forEach(el => { if (getComputedStyle(el).opacity === '0') el.style.opacity = '1' })",
+    );
+    await evaluate("document.fonts.ready.then(() => true)");
+    await sleep(400);
+
+    const { data } = await cdp.send("Page.printToPDF", {
+      printBackground: false,
+      // honours @page in globals.css: A4, with the resume's own margins
+      preferCSSPageSize: true,
+      displayHeaderFooter: false,
+    });
+    await writeFile(out, Buffer.from(data, "base64"));
+    console.log(`Wrote ${out}`);
+  }
+
+  // The default template, at the address everyone is given...
+  await print(URL_UNDER_TEST, OUT);
+
+  // ...then each of the others, for the download link on ?template=CODE.
+  const { codes, fallback } = await evaluate(
+    "(({ templates, defaultTemplate }) => ({ codes: templates.split(','), fallback: defaultTemplate }))(document.querySelector('main[data-templates]').dataset)",
+  );
+  for (const code of codes.filter((c) => c !== fallback)) {
+    const url = new URL(URL_UNDER_TEST);
+    url.searchParams.set("template", code);
+    await print(url.href, OUT.replace(/\.pdf$/, `-${code}.pdf`));
+  }
   cdp.close();
-  console.log(`Wrote ${OUT}`);
 } finally {
   chrome?.kill();
   server?.kill();
